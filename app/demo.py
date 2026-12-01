@@ -86,7 +86,7 @@ def main():
         st.error(f"최종 모델 가중치가 없습니다: {missing}. README의 재현 명령으로 먼저 학습하세요.")
         return
 
-    P = get_paths(REPO_DIR)
+    P = get_paths(REPO_DIR, require_data=False)  # 업로드만 쓸 때는 대회 이미지 폴더가 없어도 된다
     class_map = pd.read_csv(P.out / "class_map.csv")
     names = dict(zip(class_map["category_id"], class_map["dl_name"]))
     names_en = dict(zip(class_map["category_id"], class_map["dl_name_en"]))
@@ -97,17 +97,18 @@ def main():
     if up is None and sample == "-":
         st.info("사진을 올리거나 테스트 이미지를 고르세요.")
         return
-    if up is not None:
-        tmp = Path(tempfile.mkdtemp()) / up.name
-        tmp.write_bytes(up.getvalue())
-        path = tmp
-    else:
-        path = P.test_img / sample
-
-    with st.spinner("검출 중..."):
-        groups = group_pills(detect(path, class_map))
+    with tempfile.TemporaryDirectory() as tmp_dir:  # 업로드 파일은 추론이 끝나면 지운다
+        if up is not None:
+            path = Path(tmp_dir) / Path(up.name).name
+            path.write_bytes(up.getvalue())
+        else:
+            path = P.test_img / sample
+        with st.spinner("검출 중..."):
+            groups = group_pills(detect(path, class_map))
+        with Image.open(path) as img:
+            shown = draw(img.convert("RGB"), groups, names)
     col1, col2 = st.columns([3, 2])
-    col1.image(draw(Image.open(path), groups, names), width="stretch")
+    col1.image(shown, width="stretch")
     with col2:
         st.subheader(f"찾은 알약 {len(groups)}개")
         rows = []
