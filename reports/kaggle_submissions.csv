@@ -1,0 +1,10 @@
+file,submitted,timing,train_data,model,classes,public,private,selected,role
+final_yolo11s_single.csv,2026-11-05,마감 전,대회 232장,YOLO11s,56,0.40954,0.42285,no,후보
+final_yolo11m_single.csv,2026-11-05,마감 전,대회 232장,YOLO11m,56,0.39427,,no,후보
+final_11s_11m_wbf_iou06.csv,2026-11-05,마감 전,대회 232장,YOLO11s + 11m WBF (2:1 · IoU 0.6),56,0.41349,,no,후보 (당시 주력)
+final_11s_11m_wbf.csv,2026-11-05,마감 전,대회 232장,YOLO11s + 11m WBF (2:1 · IoU 0.7),56,0.41410,,no,후보
+a0_aihub_pilot_11s.csv,2026-11-05,마감 전,대회 + AI Hub 1묶음 (15 에포크),YOLO11s,76,0.52212,0.51931,no,시험
+final_yolo11s_aihub.csv,2026-11-05,마감 전,대회 + AI Hub 7묶음 (28 에포크),YOLO11s,118,0.63017,0.58989,yes,최종 선택
+final_11s_11m_wbf_aihub.csv,2026-12-01,마감 후,대회 + AI Hub 7묶음 (28 에포크),YOLO11s + 11m WBF (2:1 · IoU 0.6),118,0.63230,0.58415,no,마감 후 비교
+진단1_56종만.csv,2026-12-01,마감 후,대회 + AI Hub 7묶음 (28 에포크),최종 선택 파일에서 기존 56종 예측만 남김,56,0.46553,0.44704,no,진단
+진단2_저신뢰제거.csv,2026-12-01,마감 후,대회 + AI Hub 7묶음 (28 에포크),최종 선택 파일에서 점수 0.1 미만 예측 제거,118,0.63020,0.58989,no,진단

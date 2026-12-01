@@ -102,7 +102,7 @@ python scripts/run_experiment.py --config configs/e4_clahe.yaml
 python scripts/compare_oof.py e0_baseline e4_clahe
 python scripts/error_analysis.py                                     # 현재 최종 후보(11s+11m WBF) OOF 오류 분석
 
-# ★ Kaggle 최고 점수 모델 재현 (public 0.63017, YOLO11s + 허용 AI Hub 조합 데이터)
+# ★ 최종 제출 모델 재현 (private 0.58989 · public 0.63017, YOLO11s + 허용 AI Hub 조합 데이터)
 #   라벨 TL_1,3~8_조합.zip과 이미지 TS_1,3~8_조합.zip을 받아 둔다 (금지 파일 TL_2·TS_2는 쓰지 않으며, 있어도 건너뛴다)
 python scripts/prepare_aihub.py --labels <라벨 zip 폴더> --images <이미지 zip 폴더>
 python scripts/train_aihub.py --config configs/a1_aihub_yolo11s.yaml         # 검증 학습 → best epoch 28

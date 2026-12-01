@@ -1,0 +1,10 @@
+# AI Hub 추가 데이터 학습 로그 요약 (로컬 runs/*_console.txt에서 추출, RTX 3060 12GB, imgsz 640)
+## a1
+40 epochs completed in 1.357 hours.
+Speed: 0.1ms preprocess, 2.7ms inference, 0.0ms loss, 1.1ms postprocess per image
+## a2
+28 epochs completed in 1.013 hours.
+Speed: 0.1ms preprocess, 2.9ms inference, 0.0ms loss, 1.1ms postprocess per image
+## a3
+28 epochs completed in 2.154 hours.
+Speed: 0.1ms preprocess, 6.0ms inference, 0.0ms loss, 0.7ms postprocess per image

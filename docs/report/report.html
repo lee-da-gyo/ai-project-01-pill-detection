@@ -29,12 +29,12 @@
       <div><b>15건</b><span>라벨 오류 발견·수정 (14장)<br>(배경 분할 감사 10 + 오류 분석 뒤 감사 5)</span></div>
       <div><b>0건</b><span>같은 조합의 검증 누수<br>(조합 단위 5-Fold)</span></div>
       <div><b>0.950</b><span>최종 후보의 5-Fold OOF mAP@[.75:.95]<br>(대회 표기 기반 내부 대리지표, 37종 조건부 진단값, 단일 모델 0.938)</span></div>
-      <div><b>0.630</b><span>추가 데이터 학습 후 Kaggle public 점수<br>(YOLO11s 단일, 처음 제출 0.413에서 상승, 7.2절)</span></div>
+      <div><b>0.590</b><span>최종 제출 Kaggle private 점수<br>(public 0.630, YOLO11s + 허용 추가 데이터, 7.2 · 7.3절)</span></div>
     </div>
     <ul>
       <li><b>핵심 발견</b> – 오류는 위치가 아니라 <b>학습 때 본 적 없는 약의 이름</b>에서 나온다 (OOF에서 학습 가능 37종의 AP50-95 중앙값 0.992, 처음 보는 19종은 사실상 0).
         처음 보는 약의 24%는 신뢰도 0.9 이상으로 다른 약 이름을 받아, 신뢰도만으로는 걸러지지 않는다 (8.5절).</li>
-      <li><b>후속 결과</b> – 허용된 AI Hub 조합 데이터를 더해 약 118종을 학습하니 Kaggle public이 0.413에서 0.630으로 올랐다 (7.2절). 아래 후보와 8장 분석은 추가 데이터를 쓰기 전 모델 기준이다.</li>
+      <li><b>후속 결과</b> – 허용된 AI Hub 조합 데이터를 더해 약 118종을 학습하니 Kaggle public이 0.413에서 0.630으로, private이 0.423에서 0.590으로 올랐다 (7.2절). 마감 후 진단 제출로 테스트에 기존 56종 밖의 약이 있음을 확인했다 (7.3절). 아래 후보와 8장 분석은 추가 데이터를 쓰기 전 모델 기준이다.</li>
       <li><b>대회 데이터만 쓴 최종 후보</b> (Kaggle 최고 점수는 허용 추가 데이터로 학습한 YOLO11s, 7.2절) – YOLO11s + YOLO11m을 232장 전체로 학습하고 WBF(2:1, IoU 0.6)로 합친다. 설정은 5-Fold 예측을 대리지표로 평가해 골랐고, fold를 하나씩 보류하는 근사 메타 검증 5회에서 모두 2:1 가중치가 뽑혔다.</li>
       <li><b>기각한 시도</b> – 고해상도, YOLO26, Copy-Paste 합성, 2단계(검출+분류기), CLAHE 전처리, 학습률 변경, TTA. 각 시도의 기각 근거를 수치로 남겼다.</li>
       <li><b>한계</b> – 한 fold에만 있는 희귀 19종은 검증 때마다 학습에 없어, 이 데이터로는 그 약들의 실제 성능을 잴 수 없다.</li>
@@ -316,13 +316,13 @@ fold 학습은 100 에포크 학습률 스케줄인데 최종 학습은 80 에�
 
 <h3>7.2 제출 후보와 결과</h3>
 <table>
-  <tr><th>제출 파일</th><th>구성</th><th class="n">37종 조건부 OOF (대리지표)</th><th class="n">Kaggle public</th></tr>
-  <tr class="best"><td>final_11s_11m_wbf_iou06</td><td>YOLO11s + YOLO11m WBF (2:1, IoU 0.6)</td><td class="n">0.950</td><td class="n">0.41349</td></tr>
-  <tr><td>final_11s_11m_wbf</td><td>YOLO11s + YOLO11m WBF (2:1, IoU 0.7)</td><td class="n">0.950</td><td class="n">0.41410</td></tr>
-  <tr><td>final_yolo11s_single</td><td>YOLO11s 단일</td><td class="n">0.938</td><td class="n">0.40954</td></tr>
-  <tr><td>final_yolo11m_single</td><td>YOLO11m 단일</td><td class="n">0.922</td><td class="n">0.39427</td></tr>
-  <tr class="best"><td>a2_aihub_full_yolo11s</td><td>YOLO11s 단일 + 허용 AI Hub 조합 데이터 (후속 실험, 28 에포크)</td><td class="n">–</td><td class="n">0.63017</td></tr>
-  <caption>표 7-2. 테스트 842장 모두 예측 있음. 점수 0.5 이상 박스가 이미지당 3.6~3.7개로 학습 데이터(3~4개)와 일치.</caption>
+  <tr><th>제출 파일</th><th>구성</th><th class="n">37종 조건부 OOF (대리지표)</th><th class="n">Kaggle public</th><th class="n">Kaggle private</th></tr>
+  <tr class="best"><td>final_11s_11m_wbf_iou06</td><td>YOLO11s + YOLO11m WBF (2:1, IoU 0.6)</td><td class="n">0.950</td><td class="n">0.41349</td><td class="n">–</td></tr>
+  <tr><td>final_11s_11m_wbf</td><td>YOLO11s + YOLO11m WBF (2:1, IoU 0.7)</td><td class="n">0.950</td><td class="n">0.41410</td><td class="n">–</td></tr>
+  <tr><td>final_yolo11s_single</td><td>YOLO11s 단일</td><td class="n">0.938</td><td class="n">0.40954</td><td class="n">0.42285</td></tr>
+  <tr><td>final_yolo11m_single</td><td>YOLO11m 단일</td><td class="n">0.922</td><td class="n">0.39427</td><td class="n">–</td></tr>
+  <tr class="best"><td>a2_aihub_full_yolo11s</td><td>YOLO11s 단일 + 허용 AI Hub 조합 데이터 (후속 실험, 28 에포크)</td><td class="n">–</td><td class="n">0.63017</td><td class="n"><b>0.58989</b></td></tr>
+  <caption>표 7-2. 테스트 842장 모두 예측 있음. 점수 0.5 이상 박스가 이미지당 3.6~3.7개로 학습 데이터(3~4개)와 일치. private은 대회가 끝난 뒤 확인했고, "–"는 기록하지 못한 값이다.</caption>
 </table>
 <p><b>순위는 맞았고, 절댓값은 크게 어긋났다.</b> 앙상블 &gt; 11s &gt; 11m 순서는 OOF와 같다. IoU 0.6과 0.7은 OOF(0.0007)와 public(0.0006) 모두 차이가 작고 방향은 반대라 구분되지 않는다. 미리 정한 대로 public 점수를 보고 주력을 바꾸지 않았다.</p>
 <p><b>낮은 점수의 원인은 확정하지 못했다.</b> 37종 값이 Kaggle 추정치가 아니라는 점은 이미 밝혔지만, 56종 전체 대리지표 0.628과 비교해도 public이 낮다. 테스트 정답이 비공개라 아래는 가설과 간접 근거다.</p>
@@ -335,6 +335,21 @@ fold 학습은 100 에포크 학습률 스케줄인데 최종 학습은 80 에�
 <p><b>놓친 개선 방향과 후속 실험:</b> 대회 안내상 금지 파일 외의 AI Hub 데이터를 추가할 수 있었지만 제출 전에는 검토하지 않았다. 제출 뒤 허용된 조합 라벨(금지 묶음 제외 7묶음)을 분석하니 약 116종이었고, 대회 56종 중 54종이 겹치며 62종은 새 약이었다.
 같은 YOLO11s 단일에서 1묶음(1,437장, 76클래스) 시험 학습은 Kaggle public 0.40954 → 0.52212, 7묶음 전체(10,175장, 118클래스)는 <b>0.63017</b>이었다. 검증(대회 fold 0 47장과 추가 데이터의 처음 보는 조합 1,024장)의 대리지표는 0.997과 0.977이고, 최종 에포크 28은 이 검증의 최고 지점으로 정했다. 추가 데이터만으로 학습해 대회 데이터로 평가하는 도메인 차이 측정은 하지 않았다. 테스트와 같은 사진으로 확정된 36장은 그 조합(66장)까지 학습에서 뺐다.
 클래스를 늘릴수록 점수가 오른 것은 없는 클래스가 주원인이라는 설명과 맞지만, 테스트 정답이 비공개라 "테스트가 약 118종"인지는 확인하지 못했다. 내부 값과 public의 차이도 여전히 크므로 대리지표를 Kaggle 추정치로 읽으면 안 된다.</p>
+
+<h3>7.3 마감 후 진단 제출 (12/01 추가)</h3>
+<p>대회가 끝난 뒤 마감 후 제출(순위 · 평가에 반영되지 않음)로 위 가설을 검증했다. 판독 기준(점수 0.01 이상 변화)은 제출 전에 정했다.</p>
+<table>
+  <tr><th>제출</th><th>바꾼 것</th><th class="n">private</th><th class="n">public</th><th>판독</th></tr>
+  <tr class="best"><td>기준 (최종 선택)</td><td>YOLO11s + 허용 AI Hub 데이터</td><td class="n">0.58989</td><td class="n">0.63017</td><td>–</td></tr>
+  <tr><td>앙상블 비교</td><td>YOLO11s + 11m WBF (2:1, IoU 0.6)</td><td class="n">0.58415</td><td class="n">0.63230</td><td>public +0.002, private −0.006</td></tr>
+  <tr><td>진단 1</td><td>기존 56종 예측만 남김</td><td class="n">0.44704</td><td class="n">0.46553</td><td>큰 하락: 테스트에 56종 밖의 약이 있다</td></tr>
+  <tr><td>진단 2</td><td>점수 0.1 미만 예측 제거</td><td class="n">0.58989</td><td class="n">0.63020</td><td>변화 없음: 표준 mAP 계산과 맞는다</td></tr>
+  <caption>표 7-3. 전체 기록: <code>reports/kaggle_submissions.csv</code>. 그림: <code>reports/figures/24_kaggle_scores.png</code>.</caption>
+</table>
+<ul>
+  <li><b>원인:</b> 7.2절의 "학습에 없는 클래스" 가설이 맞았다. 주최 측 평가 방식의 차이는 원인이 아니었다. 56종만 남긴 점수(private 0.447)도 대회 데이터만 쓴 모델(0.423)보다 높아, 기존 약의 표본 증가도 함께 기여했다.</li>
+  <li><b>모델 선택:</b> 앙상블은 public에서 근소하게 앞섰지만 private에서 뒤졌다. public 0.002 차이를 동률로 보고 단순한 단일 모델을 고른 기준이 결과적으로 맞았다.</li>
+</ul>
 
 <!-- ================= 8. 결과 분석 ================= -->
 <h2 class="cont">8. 결과 분석</h2>
@@ -478,7 +493,7 @@ python scripts/analyze_oof.py e0_baseline e2_yolo11m
 python scripts/run_experiment.py --config configs/final_yolo11s.yaml   # final_yolo11m도 같은 방식
 python scripts/make_submission.py --runs final_yolo11s final_yolo11m --weights 2 1 --iou-thr 0.6 --name final_11s_11m_wbf_iou06</pre>
 <p class="src">GPU 학습은 cuDNN 비결정성 때문에 같은 시드에서도 가중치가 비트 단위로 같지 않을 수 있다. 재현 기준은 5-Fold 점수가 소수 셋째 자리 수준에서 같은 것이다.</p>
-<p><b>실행 환경 혼재 가능성</b>: 설치된 pandas · Pillow가 10/30 09:34경(설치 폴더 시각) 3.0.3 · 12.3.0에서 2.3.3 · 11.3.0으로 바뀐 것으로 보이며, 원인은 확인하지 못했다. 산출물 시각 기준으로 e0_baseline fold 0(09:28 완료)과 라벨 수정 전 탐색은 이전 버전, fold 1(09:37 완료)은 교체 시점에 걸쳐 있고, 나머지 5-Fold · 최종 모델 · 제출 · 테스트는 이후 버전이다. fold별 환경을 기록하지 않아 시각으로 추정한 것이다. 두 라이브러리의 차이가 점수에 영향을 줬는지는 재실행으로 검증하지 않았다. <code>requirements.txt</code>는 최종 모델을 만든 환경의 버전이다. 새 가상환경(같은 PC, Python 3.14.6, CPU용 PyTorch)에 <code>requirements.txt</code>를 설치해 의존성 검사와 단위 테스트(확인 당시 37개, 현재 50개 케이스), 라벨 감사 재현을 확인했다. 다른 PC와 GPU 학습 재현은 확인하지 않았다.</p>
+<p><b>실행 환경 혼재 가능성</b>: 설치된 pandas · Pillow가 10/30 09:34경(설치 폴더 시각) 3.0.3 · 12.3.0에서 2.3.3 · 11.3.0으로 바뀐 것으로 보이며, 원인은 확인하지 못했다. 산출물 시각으로 추정하면 e0_baseline fold 0과 라벨 수정 전 탐색은 이전 버전, fold 1은 교체 시점에 걸쳐 있고, 나머지와 최종 모델 · 제출은 이후 버전이다. 점수 영향은 재실행으로 검증하지 않았다. <code>requirements.txt</code>(최종 모델 환경)를 새 가상환경(같은 PC, CPU용 PyTorch)에 설치해 의존성 검사 · 단위 테스트 · 라벨 감사 재현을 확인했고, 다른 PC와 GPU 학습 재현은 확인하지 않았다.</p>
 
 <!-- ================= 10. 업무 수행 ================= -->
 <h2>10. 업무 수행 과정</h2>
